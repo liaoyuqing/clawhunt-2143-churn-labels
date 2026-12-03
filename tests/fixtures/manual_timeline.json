@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "description": "Hand-built monthly timelines for ten fictional companies. Labels below are hand-computed and asserted by tests/test_ac1_manual_timeline.py.",
+  "data_cutoff": "2025-09-30",
+  "companies": [
+    {
+      "pid": "CO-AURORA",
+      "name": "Aurora Fictional Trading",
+      "joined_at": "2024-01-10",
+      "renewals": [],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-04-01",
+          "membership_end_date": "2025-05-15",
+          "membership_active": true
+        },
+        {
+          "snapshot_date": "2025-05-01",
+          "membership_end_date": "2025-05-15",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-BIRCH",
+      "name": "Birch Fictional Studio",
+      "joined_at": "2023-06-01",
+      "renewals": [
+        {
+          "renewal_date": "2025-06-05",
+          "effective_date": "2025-06-06"
+        }
+      ],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-04-01",
+          "membership_end_date": "2025-05-20",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-CEDAR",
+      "name": "Cedar Fictional Logistics",
+      "joined_at": "2023-01-15",
+      "renewals": [],
+      "churns": [
+        {
+          "event_date": "2025-07-10",
+          "reason": "churn"
+        }
+      ],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-05-01",
+          "membership_end_date": "2025-12-31",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-DUNE",
+      "name": "Dune Fictional Foods",
+      "joined_at": "2022-09-01",
+      "renewals": [],
+      "churns": [
+        {
+          "event_date": "2025-06-20",
+          "reason": "deregistered"
+        }
+      ],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-05-01",
+          "membership_end_date": "2025-12-31",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-EMBER",
+      "name": "Ember Fictional Works",
+      "joined_at": "2022-03-01",
+      "renewals": [],
+      "churns": [
+        {
+          "event_date": "2025-08-25",
+          "reason": "relocated"
+        }
+      ],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-06-01",
+          "membership_end_date": "2025-12-31",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-FERN",
+      "name": "Fern Fictional Labs",
+      "joined_at": "2025-05-20",
+      "renewals": [],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-06-01",
+          "membership_end_date": "2026-05-19",
+          "membership_active": true
+        },
+        {
+          "snapshot_date": "2025-07-01",
+          "membership_end_date": "2026-05-19",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-GLADE",
+      "name": "Glade Fictional Media",
+      "joined_at": "2021-05-01",
+      "renewals": [],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-03-01",
+          "membership_end_date": "2025-02-01",
+          "membership_active": false
+        },
+        {
+          "snapshot_date": "2025-04-01",
+          "membership_end_date": "2025-02-01",
+          "membership_active": false
+        }
+      ]
+    },
+    {
+      "pid": "CO-HALO",
+      "name": "Halo Fictional Ventures",
+      "joined_at": "2021-01-01",
+      "renewals": [],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-08-01",
+          "membership_end_date": "2026-01-01",
+          "membership_active": true
+        },
+        {
+          "snapshot_date": "2025-09-01",
+          "membership_end_date": "2026-01-01",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-INDIGO",
+      "name": "Indigo Fictional Robotics",
+      "joined_at": "2020-02-01",
+      "renewals": [
+        {
+          "renewal_date": "2025-06-25",
+          "effective_date": "2025-06-26"
+        }
+      ],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-04-01",
+          "membership_end_date": "2025-06-10",
+          "membership_active": true
+        },
+        {
+          "snapshot_date": "2025-05-01",
+          "membership_end_date": "2025-06-10",
+          "membership_active": true
+        },
+        {
+          "snapshot_date": "2025-06-01",
+          "membership_end_date": "2025-06-10",
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "pid": "CO-JUNIPER",
+      "name": "Juniper Fictional Print",
+      "joined_at": "2019-08-01",
+      "renewals": [
+        {
+          "renewal_date": "2025-07-20",
+          "effective_date": "2025-07-21"
+        }
+      ],
+      "churns": [],
+      "snapshots": [
+        {
+          "snapshot_date": "2025-04-01",
+          "membership_end_date": "2025-06-01",
+          "membership_active": true
+        }
+      ]
+    }
+  ],
+  "expected": [
+    {
+      "company_pid": "CO-AURORA",
+      "snapshot_date": "2025-04-01",
+      "label": 1,
+      "label_reason": "no_renewal",
+      "observed_until": "2025-06-30",
+      "hand_note": "Membership ends 2025-05-15 inside the 90-day window (<=2025-06-30). No renewal within 30 days after 2025-05-15 -> positive (no_renewal)."
+    },
+    {
+      "company_pid": "CO-AURORA",
+      "snapshot_date": "2025-05-01",
+      "label": 1,
+      "label_reason": "no_renewal",
+      "observed_until": "2025-07-30",
+      "hand_note": "Same expiry 2025-05-15, still no renewal -> positive (no_renewal)."
+    },
+    {
+      "company_pid": "CO-BIRCH",
+      "snapshot_date": "2025-04-01",
+      "label": 0,
+      "label_reason": "positive",
+      "observed_until": "2025-06-30",
+      "hand_note": "Expiry 2025-05-20; renewal on 2025-06-05 within the 30-day grace (<=2025-06-19) -> genuine negative."
+    },
+    {
+      "company_pid": "CO-CEDAR",
+      "snapshot_date": "2025-05-01",
+      "label": 1,
+      "label_reason": "confirmed_churn",
+      "observed_until": "2025-07-30",
+      "hand_note": "Staff churn event 2025-07-10 within window -> positive (confirmed_churn)."
+    },
+    {
+      "company_pid": "CO-DUNE",
+      "snapshot_date": "2025-05-01",
+      "label": 1,
+      "label_reason": "non_recoverable",
+      "observed_until": "2025-07-30",
+      "hand_note": "Deregistration event 2025-06-20 within window -> churn tagged non_recoverable (still label 1, excluded only from the without-non_recoverable evaluation view)."
+    },
+    {
+      "company_pid": "CO-EMBER",
+      "snapshot_date": "2025-06-01",
+      "label": 1,
+      "label_reason": "non_recoverable",
+      "observed_until": "2025-08-30",
+      "hand_note": "Relocation event 2025-08-25 within window -> churn tagged non_recoverable."
+    },
+    {
+      "company_pid": "CO-FERN",
+      "snapshot_date": "2025-06-01",
+      "label": null,
+      "label_reason": "onboarding_grace",
+      "observed_until": "2025-08-30",
+      "hand_note": "Joined 2025-05-20; snapshot 2025-06-01 is within the 30-day onboarding grace (<=2025-06-19) -> excluded (NULL)."
+    },
+    {
+      "company_pid": "CO-FERN",
+      "snapshot_date": "2025-07-01",
+      "label": 0,
+      "label_reason": "positive",
+      "observed_until": "2025-09-29",
+      "hand_note": "Onboarding grace over, window closes 2025-09-29 <= cutoff; no expiry/churn in window -> negative."
+    },
+    {
+      "company_pid": "CO-GLADE",
+      "snapshot_date": "2025-03-01",
+      "label": null,
+      "label_reason": "membership_terminated",
+      "observed_until": "2025-05-30",
+      "hand_note": "Membership already ended 2025-02-01 before snapshot -> excluded (terminated)."
+    },
+    {
+      "company_pid": "CO-GLADE",
+      "snapshot_date": "2025-04-01",
+      "label": null,
+      "label_reason": "membership_terminated",
+      "observed_until": "2025-06-30",
+      "hand_note": "Membership already ended before snapshot -> excluded (terminated)."
+    },
+    {
+      "company_pid": "CO-HALO",
+      "snapshot_date": "2025-08-01",
+      "label": null,
+      "label_reason": "observation_window_open",
+      "observed_until": "2025-10-30",
+      "hand_note": "observed_until 2025-10-30 > cutoff 2025-09-30 -> window still open, excluded (NULL)."
+    },
+    {
+      "company_pid": "CO-HALO",
+      "snapshot_date": "2025-09-01",
+      "label": null,
+      "label_reason": "observation_window_open",
+      "observed_until": "2025-11-30",
+      "hand_note": "observed_until 2025-11-30 > cutoff -> window still open, excluded (NULL)."
+    },
+    {
+      "company_pid": "CO-INDIGO",
+      "snapshot_date": "2025-04-01",
+      "label": 0,
+      "label_reason": "positive",
+      "observed_until": "2025-06-30",
+      "hand_note": "Expiry 2025-06-10; renewal 2025-06-25 within grace -> negative."
+    },
+    {
+      "company_pid": "CO-INDIGO",
+      "snapshot_date": "2025-05-01",
+      "label": 0,
+      "label_reason": "positive",
+      "observed_until": "2025-07-30",
+      "hand_note": "Same renewal 2025-06-25 within grace -> negative."
+    },
+    {
+      "company_pid": "CO-INDIGO",
+      "snapshot_date": "2025-06-01",
+      "label": 0,
+      "label_reason": "positive",
+      "observed_until": "2025-08-30",
+      "hand_note": "Expiry 2025-06-10, renewal 2025-06-25 within 30-day grace (<=2025-07-10) -> negative. Guards the inclusive upper grace boundary."
+    },
+    {
+      "company_pid": "CO-JUNIPER",
+      "snapshot_date": "2025-04-01",
+      "label": 1,
+      "label_reason": "no_renewal",
+      "observed_until": "2025-06-30",
+      "hand_note": "Expiry 2025-06-01; renewal 2025-07-20 is outside the 30-day grace (ends 2025-07-01) -> positive (no_renewal). Guards the lower/upper grace boundary."
+    }
+  ]
+}
