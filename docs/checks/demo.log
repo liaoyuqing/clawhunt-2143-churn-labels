@@ -3,7 +3,7 @@
 
 wrote 16 rows into calib.churn_label; read back 16 rows
 
-== monthly sample counts ==
+== monthly sample counts (pos = label 1 churned, neg = label 0 retained) ==
 month    | total | pos | neg | excluded
 ---------+-------+-----+-----+---------
 2025-03  |     1 |   0 |   0 |        1
@@ -27,17 +27,17 @@ company_pid | snapshot_date | label | label_reason | observed_until
 -------------------------------------------------------------------
 CO-AURORA | 2025-04-01 | 1 | no_renewal | 2025-06-30
 CO-AURORA | 2025-05-01 | 1 | no_renewal | 2025-07-30
-CO-BIRCH | 2025-04-01 | 0 | positive | 2025-06-30
+CO-BIRCH | 2025-04-01 | 0 | negative | 2025-06-30
 CO-CEDAR | 2025-05-01 | 1 | confirmed_churn | 2025-07-30
 CO-DUNE | 2025-05-01 | 1 | non_recoverable | 2025-07-30
 CO-EMBER | 2025-06-01 | 1 | non_recoverable | 2025-08-30
 CO-FERN | 2025-06-01 |  | onboarding_grace | 2025-08-30
-CO-FERN | 2025-07-01 | 0 | positive | 2025-09-29
+CO-FERN | 2025-07-01 | 0 | negative | 2025-09-29
 CO-GLADE | 2025-03-01 |  | membership_terminated | 2025-05-30
 CO-GLADE | 2025-04-01 |  | membership_terminated | 2025-06-30
 CO-HALO | 2025-08-01 |  | observation_window_open | 2025-10-30
 CO-HALO | 2025-09-01 |  | observation_window_open | 2025-11-30
-CO-INDIGO | 2025-04-01 | 0 | positive | 2025-06-30
-CO-INDIGO | 2025-05-01 | 0 | positive | 2025-07-30
-CO-INDIGO | 2025-06-01 | 0 | positive | 2025-08-30
+CO-INDIGO | 2025-04-01 | 0 | negative | 2025-06-30
+CO-INDIGO | 2025-05-01 | 0 | negative | 2025-07-30
+CO-INDIGO | 2025-06-01 | 0 | negative | 2025-08-30
 CO-JUNIPER | 2025-04-01 | 1 | no_renewal | 2025-06-30

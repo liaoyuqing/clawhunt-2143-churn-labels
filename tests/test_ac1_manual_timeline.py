@@ -1,68 +1,47 @@
-"""AC1 -- ten fictional companies with hand-built timelines.
-
-The expected label of every snapshot is written by hand in the fixture
-(tests/fixtures/manual_timeline.json, field "expected"); this test asserts the
-generator reproduces those hand results exactly, and that the database matches
-the same rows after persistence.
-"""
-from __future__ import annotations
-
+"""AC1: 10 fictional companies; expected labels are in manual_timeline.json."""
+import datetime as dt
 from sqlalchemy import select
+from churn_labels import policy
+from churn_labels.build_churn_labels import build_labels, classify_snapshot, write_labels
+from churn_labels.models import ChurnEvent, ChurnLabel, SnapshotCompany
 
-from churn_labels.build_churn_labels import build_labels, write_labels
-from churn_labels.models import ChurnLabel
+def _hand(fx):
+    return [(e["company_pid"], e["snapshot_date"], e["label"],
+             e["label_reason"], e["observed_until"]) for e in fx["expected"]]
 
-
-def test_ten_companies_present(fixture_data):
-    assert len(fixture_data["companies"]) == 10
-    pids = {c["pid"] for c in fixture_data["companies"]}
-    assert len(pids) == 10
-
-
-def test_labels_match_hand_computed(populated_session, fixture_data):
+def test_ten_companies_and_hand_labels(populated_session, fixture_data):
+    assert len({c["pid"] for c in fixture_data["companies"]}) == 10
     session, cutoff = populated_session
     rows = build_labels(session, data_cutoff=cutoff)
-    got = [r.as_tuple() for r in rows]
-    expected = [
-        (e["company_pid"], e["snapshot_date"], e["label"], e["label_reason"],
-         e["observed_until"])
-        for e in fixture_data["expected"]
-    ]
-    assert got == expected
-
-
-def test_persisted_table_matches_hand_computed(populated_session, fixture_data):
-    session, cutoff = populated_session
-    rows = build_labels(session, data_cutoff=cutoff)
+    assert [r.as_tuple() for r in rows] == _hand(fixture_data)
     write_labels(session, rows, label_schema="calib")
-    stored = session.scalars(
-        select(ChurnLabel).order_by(ChurnLabel.company_pid, ChurnLabel.snapshot_date)
-    ).all()
-    got = [(r.company_pid, r.snapshot_date.isoformat(), r.label, r.label_reason,
-            r.observed_until.isoformat()) for r in stored]
-    expected = [
-        (e["company_pid"], e["snapshot_date"], e["label"], e["label_reason"],
-         e["observed_until"])
-        for e in fixture_data["expected"]
-    ]
-    assert got == expected
+    stored = session.scalars(select(ChurnLabel).order_by(
+        ChurnLabel.company_pid, ChurnLabel.snapshot_date)).all()
+    assert [(r.company_pid, r.snapshot_date.isoformat(), r.label,
+             r.label_reason, r.observed_until.isoformat())
+            for r in stored] == _hand(fixture_data)
 
-
-def test_positive_rules_covered(populated_session):
+def test_all_reasons_and_negative_label(populated_session):
     session, cutoff = populated_session
-    reasons = {r.label_reason for r in build_labels(session, data_cutoff=cutoff)}
-    # R1 and R2 both fire in the fixture; the non_recoverable overlay also shows.
-    assert "no_renewal" in reasons
-    assert "confirmed_churn" in reasons
-    assert "non_recoverable" in reasons
+    rows = build_labels(session, data_cutoff=cutoff)
+    assert {"no_renewal", "confirmed_churn", "non_recoverable"} <= {
+        r.label_reason for r in rows}
+    key = {(r.company_pid, r.snapshot_date.isoformat()): r for r in rows}
+    assert key[("CO-JUNIPER", "2025-04-01")].label == 1   # renewed after grace
+    assert key[("CO-INDIGO", "2025-06-01")].label_reason == "negative"
 
-
-def test_day_arithmetic_is_inclusive(populated_session):
-    """Guard the exact boundary days (30-day grace, 90-day window)."""
-    session, cutoff = populated_session
-    by_key = {(r.company_pid, r.snapshot_date.isoformat()): r
-              for r in build_labels(session, data_cutoff=cutoff)}
-    # JUNIPER renewal lands one day past the grace end -> still positive.
-    assert by_key[("CO-JUNIPER", "2025-04-01")].label == 1
-    # INDIGO renewal lands inside the grace -> negative.
-    assert by_key[("CO-INDIGO", "2025-06-01")].label == 0
+def test_closed_window_boundary():
+    """[snapshot, +90d] closed: event on window_end counts, +1 day does not."""
+    snap = SnapshotCompany(snapshot_date=dt.date(2025, 1, 1), company_pid="CO-EDGE",
+        lifecycle="active", joined_at=dt.date(2022, 1, 1),
+        membership_end_date=dt.date(2026, 1, 1), membership_active=True)
+    end = snap.snapshot_date + dt.timedelta(days=policy.OBSERVATION_WINDOW_DAYS)
+    assert end == dt.date(2025, 4, 1)
+    on = [ChurnEvent(company_pid="CO-EDGE", event_date=end,
+                     reason="churn", confirmed=True)]
+    assert classify_snapshot(snap, [], on, dt.date(2025, 12, 31)).label == 1
+    off = [ChurnEvent(company_pid="CO-EDGE",
+                      event_date=end + dt.timedelta(days=1),
+                      reason="churn", confirmed=True)]
+    r = classify_snapshot(snap, [], off, dt.date(2025, 12, 31))
+    assert r.label == 0 and r.label_reason == policy.NEGATIVE

@@ -1,13 +1,14 @@
-AC1 | 10家虚构企业手工时间线用例，标签与手算一致（pytest 通过） | 全部一致、0 失败 | 17 passed（test_ac1_manual_timeline.py 5 项通过） | docs/checks/pytest.log
-AC1 | 生成结果逐行等于 fixture 手算 expected（16 行） | 完全相等 | assert got == expected 通过 | tests/fixtures/manual_timeline.json
-AC1 | 落库后的 calib.churn_label 与手算一致 | 16 行一致 | test_persisted_table_matches_hand_computed 通过 | docs/checks/pytest.log
-AC2 | 观察窗未结束样本 label 为空 | 全部为 NULL | test_open_window_rows_have_null_label 通过（label is None） | docs/checks/pytest.log
-AC2 | 观察窗未结束样本不进入评估集 | 不进评估集 | test_open_window_rows_excluded_from_eval 与 test_evaluation_views_drop_window_open 通过 | docs/checks/pytest.log
-AC2 | 未结束窗口分布在最新快照月 | 2025-08、2025-09 各至少 1 条排除 | test_last_snapshot_month_has_excluded_rows 通过 | docs/checks/pytest.log
-AC2 | 窗口边界（observed_until == cutoff 视为已结束） | 不判为窗口未结束 | test_window_boundary_exact 通过 | docs/checks/pytest.log
+AC1 | 10家虚构企业手工时间线用例，标签与手算一致（pytest 通过） | 全部一致、0 失败 | 12 passed（test_ac1_manual_timeline.py 3 项全部通过） | docs/checks/pytest.log
+AC1 | 生成结果逐行等于 fixture 手算 expected（16 行） | 完全相等 | test_ten_companies_and_hand_labels 通过 | tests/fixtures/manual_timeline.json
+AC1 | 落库后的 calib.churn_label 与手算一致 | 16 行一致 | test_ten_companies_and_hand_labels 内 write_labels + select 断言通过 | docs/checks/pytest.log
+AC1 | 观察窗闭合边界：事件日=window_end 记正例、=window_end+1 不记 | 闭区间 [snapshot,+90] | test_closed_window_boundary 通过 | docs/checks/pytest.log
+AC1 | label=0 行 label_reason 为 negative（非 positive） | negative | test_all_reasons_and_negative_label 断言 label_reason=='negative' 通过 | docs/checks/pytest.log
+AC2 | 观察窗未结束样本 label 为空 | 全部为 NULL | test_open_window_null_and_excluded 通过 | docs/checks/pytest.log
+AC2 | 观察窗未结束样本不进入评估集 | 不进评估集 | test_open_window_null_and_excluded 与 test_late_months_boundary_and_views 通过 | docs/checks/pytest.log
+AC2 | 窗口边界（observed_until == cutoff 视为已结束） | 不判为窗口未结束 | test_late_months_boundary_and_views 通过 | docs/checks/pytest.log
 AC3 | 口径文档列出 2 条正例规则 | R1、R2 明确 | docs/口径说明.md 第二节 R1、R2 | docs/口径说明.md
 AC3 | 口径文档列出 4 条排除规则 | E1、E2、E3、E4 明确 | docs/口径说明.md 第三节 E1、E2、E3、E4 | docs/口径说明.md
 附 | 按企业分组切分，训练/验证无同企业泄漏 | train ∩ test = 空集 | test_group_split.py 3 项通过 | docs/checks/pytest.log
-附 | non_recoverable 双口径评估 | 含/不含分别报告 | demo 输出：含 6 正 5 负 / 不含 4 正 5 负 | docs/checks/demo.log
-附 | 离线 SQLite 内存库主路径跑通 | 写入并读回 16 行 | demo 输出：wrote 16 rows; read back 16 rows | docs/checks/demo.log
+附 | non_recoverable 双口径评估 | 含/不含分别报告 | demo：含 6 正 5 负 / 不含 4 正 5 负 | docs/checks/demo.log
+附 | 离线 SQLite 内存库主路径跑通 | 写入并读回 16 行 | demo：wrote 16 rows; read back 16 rows | docs/checks/demo.log
 附 | 配置只从环境变量读取，缺失/非法立即报错 | 无口令字面量、无固定回退 | test_config_env.py 4 项通过 | docs/checks/pytest.log

@@ -15,10 +15,13 @@ RENEWAL_GRACE_DAYS = 30          # grace period after membership expiry
 ONBOARDING_GRACE_DAYS = 30       # membership considered still onboarding this long
 
 # --- Label-reason vocabulary ---------------------------------------------
-POSITIVE = "positive"
+# label == 1 (流失正例):
 NO_RENEWAL = "no_renewal"                    # expiry passed, no renewal within grace
 CONFIRMED_CHURN = "confirmed_churn"          # staff confirmed the company churned
 NON_RECOVERABLE = "non_recoverable"          # deregistered / relocated: excluded from evaluation
+# label == 0 (未流失负例):
+NEGATIVE = "negative"
+# label is NULL (排除，不进训练/评估):
 EXCL_ONBOARDING = "onboarding_grace"
 EXCL_MEMBERSHIP_TERMINATED = "membership_terminated"
 EXCL_WINDOW_OPEN = "observation_window_open"

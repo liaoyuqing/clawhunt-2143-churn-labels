@@ -124,8 +124,8 @@ def classify_snapshot(
         if not renewed:
             return row(1, policy.NO_RENEWAL)
 
-    # Survived the window: a genuine negative.
-    return row(0, policy.POSITIVE)
+    # Survived the window: a genuine negative (label = 0, not churned).
+    return row(0, policy.NEGATIVE)
 
 
 def build_labels(

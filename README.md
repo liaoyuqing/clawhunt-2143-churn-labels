@@ -78,9 +78,10 @@ python -m pytest -q
 
 以每个月度快照日为起点、90 天观察窗、到期后 30 天续约宽限期：
 
-- **正例（label=1）**：R1 到期未续（窗内到期且 30 天内无续约）；R2 员工确认流失。
+- **正例（label=1，流失）**：R1 到期未续（窗内到期且 30 天内无续约，`label_reason=no_renewal`）；R2 员工确认流失（`confirmed_churn`）；注销/迁出（`non_recoverable`，仍记 label=1）。
+- **负例（label=0，未流失）**：观察窗内既未到期未续、也无确认流失，`label_reason=negative`。
 - **排除（label 为空，不进训练/评估）**：E1 入会 30 天引导期内；E2 快照日会籍已终止；E3 观察窗未结束（`observed_until` 晚于数据截止日）。
-- **不可挽回（non_recoverable）**：注销/迁出仍记 label=1，评估按「含/不含」两种口径分别报告。
+- **观察窗**：闭区间 `[snapshot_date, snapshot_date+90 天]`，快照日当天起算、窗外不计；宽限期 `[expiry, expiry+30 天]` 闭区间。
 - 同企业多快照全部保留，切分按 `company_pid` 分组避免泄漏。
 
 完整规则、观察窗与边界定义、每月正负样本统计表见 [docs/口径说明.md](docs/口径说明.md)。

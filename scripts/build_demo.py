@@ -45,7 +45,7 @@ def main() -> int:
 
     print(f"wrote {n} rows into calib.churn_label; read back {len(persisted)} rows")
     print()
-    print("== monthly sample counts ==")
+    print("== monthly sample counts (pos = label 1 churned, neg = label 0 retained) ==")
     print("month    | total | pos | neg | excluded")
     print("---------+-------+-----+-----+---------")
     for m in monthly_stats(rows):

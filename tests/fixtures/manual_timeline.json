@@ -225,7 +225,7 @@
       "company_pid": "CO-BIRCH",
       "snapshot_date": "2025-04-01",
       "label": 0,
-      "label_reason": "positive",
+      "label_reason": "negative",
       "observed_until": "2025-06-30",
       "hand_note": "Expiry 2025-05-20; renewal on 2025-06-05 within the 30-day grace (<=2025-06-19) -> genuine negative."
     },
@@ -265,7 +265,7 @@
       "company_pid": "CO-FERN",
       "snapshot_date": "2025-07-01",
       "label": 0,
-      "label_reason": "positive",
+      "label_reason": "negative",
       "observed_until": "2025-09-29",
       "hand_note": "Onboarding grace over, window closes 2025-09-29 <= cutoff; no expiry/churn in window -> negative."
     },
@@ -305,7 +305,7 @@
       "company_pid": "CO-INDIGO",
       "snapshot_date": "2025-04-01",
       "label": 0,
-      "label_reason": "positive",
+      "label_reason": "negative",
       "observed_until": "2025-06-30",
       "hand_note": "Expiry 2025-06-10; renewal 2025-06-25 within grace -> negative."
     },
@@ -313,7 +313,7 @@
       "company_pid": "CO-INDIGO",
       "snapshot_date": "2025-05-01",
       "label": 0,
-      "label_reason": "positive",
+      "label_reason": "negative",
       "observed_until": "2025-07-30",
       "hand_note": "Same renewal 2025-06-25 within grace -> negative."
     },
@@ -321,7 +321,7 @@
       "company_pid": "CO-INDIGO",
       "snapshot_date": "2025-06-01",
       "label": 0,
-      "label_reason": "positive",
+      "label_reason": "negative",
       "observed_until": "2025-08-30",
       "hand_note": "Expiry 2025-06-10, renewal 2025-06-25 within 30-day grace (<=2025-07-10) -> negative. Guards the inclusive upper grace boundary."
     },
